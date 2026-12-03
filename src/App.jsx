@@ -1,8 +1,8 @@
 
-import EventLab from "./practice/EventLab.jsx";
+import WaterTracker from "./practice/WaterTracker.jsx";
 
 function App() {
-  return <EventLab />;
+  return <WaterTracker />;
 }
 
 export default App;

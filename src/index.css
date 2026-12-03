@@ -256,3 +256,16 @@ h2 {
   color: #247343;
   border-radius: 20px;
 }
+.bar {
+  width: 100%;
+  height: 14px;
+  background: #eadfd6;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: #2e7d32;
+  transition: width 0.3s ease;
+}
