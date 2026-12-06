@@ -1,7 +1,7 @@
-import StarRating from "./practice/StarRating.jsx";
+import ProductSection from "./components/products/ProductSection";
 
 function App() {
-  return <StarRating />;
+  return <ProductSection />;
 }
 
 export default App;
