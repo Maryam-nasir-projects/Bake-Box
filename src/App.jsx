@@ -1,7 +1,7 @@
-import ProductSection from "./components/products/ProductSection";
+import CartBadge from "./practice/CartBadge.jsx";
 
 function App() {
-  return <ProductSection />;
+  return <CartBadge />;
 }
 
 export default App;
