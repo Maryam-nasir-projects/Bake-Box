@@ -1,7 +1,7 @@
-import CartBadge from "./practice/CartBadge.jsx";
+import PetFeedingBoard from "./practice/PetFeedingBoard";
 
 function App() {
-  return <CartBadge />;
+  return <PetFeedingBoard />;
 }
 
 export default App;
