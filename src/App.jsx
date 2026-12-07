@@ -25,7 +25,10 @@ function App() {
       <ShopHeader />
 
       <main>
-        <ProductSection />
+       <ProductSection
+  cartIds={cartIds}
+  toggleCart={toggleCart}
+/>
         <ReviewSection />
         <StarRating />
         <CartSummary />

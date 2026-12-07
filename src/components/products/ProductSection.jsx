@@ -2,7 +2,7 @@
 import ProductCard from "./ProductCard";
 import { products } from "../../data/products.js";
 
-function ProductSection() {
+function ProductSection({ cartIds, toggleCart }) {
   return (
     <section className="products-section">
       <h2>Fresh from the oven</h2>
@@ -16,6 +16,8 @@ function ProductSection() {
             inStock={product.inStock}
             left={product.left}
             description={product.description}
+            cartIds={cartIds}
+            toggleCart={toggleCart}
           />
         ))}
       </div>

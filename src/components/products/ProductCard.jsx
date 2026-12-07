@@ -2,18 +2,11 @@
 import { useState } from "react";
 import Badge from "./Badge";
 
-function ProductCard({ name, price, inStock, left, description }) {
+function ProductCard({ name, price, inStock, left, description, cartIds, toggleCart }) {
 
-  // 1. Quantity state
   const [qty, setQty] = useState(1);
-
-  // 2. Sold out state
   const [soldOut, setSoldOut] = useState(!inStock);
-
-  // 3. Details state
   const [showDetails, setShowDetails] = useState(false);
-
-  // 4. Like state
   const [liked, setLiked] = useState(false);
 
   return (
@@ -50,7 +43,12 @@ function ProductCard({ name, price, inStock, left, description }) {
 
           <p>Line total: Rs {price * qty}</p>
 
-          <button className="add-btn">Add to box</button>
+          <button
+            className="add-btn"
+            onClick={() => toggleCart(name)}
+          >
+            {cartIds.includes(name) ? "Remove" : "Add to box"}
+          </button>
         </>
       )}
 
