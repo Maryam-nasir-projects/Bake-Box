@@ -11,6 +11,7 @@ import StarRating from './practice/StarRating'
 
 function App() {
   const [cartIds, setCartIds] = useState([]);
+  const [search, setSearch] = useState("");
 
   function toggleCart(productId) {
     setCartIds((prevCart) =>
@@ -25,13 +26,20 @@ function App() {
       <ShopHeader />
 
       <main>
-       <ProductSection
-  cartIds={cartIds}
-  toggleCart={toggleCart}
-/>
+        <ProductSection
+          cartIds={cartIds}
+          toggleCart={toggleCart}
+          search={search}
+          setSearch={setSearch}
+        />
+
         <ReviewSection />
         <StarRating />
-      <CartSummary cartIds={cartIds} />
+        <CartSummary
+  cartIds={cartIds}
+  toggleCart={toggleCart}
+  clearCart={() => setCartIds([])}
+/>
         <OrderInfo />
         <PetAdoptionPage />
       </main>
