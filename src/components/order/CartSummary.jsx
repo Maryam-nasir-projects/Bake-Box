@@ -1,32 +1,32 @@
 
-import { cart } from "../../data/cart";
+import { products } from "../../data/products.js";
 
-export default function CartSummary() {
-  let subtotal = 0;
+export default function CartSummary({ cartIds }) {
 
-  for (let i = 0; i < cart.length; i++) {
-    subtotal += cart[i].price * cart[i].qty;
-  }
+  const cartItems = products.filter((product) =>
+    cartIds.includes(product.name)
+  );
+
+  const subtotal = cartItems.reduce(
+    (sum, item) => sum + item.price,
+    0
+  );
 
   const delivery = subtotal >= 3000 ? 0 : 100;
-
   const total = subtotal + delivery;
 
   return (
     <section>
       <h2>Your box</h2>
 
-      {cart.length === 0 ? (
+      {cartItems.length === 0 ? (
         <p>Your box is empty. Add something yummy!</p>
       ) : (
         <>
-          {cart.map((item) => (
-            <div key={item.id}>
-              <p>
-                {item.name} × {item.qty}
-              </p>
-
-              <p>Rs. {item.price * item.qty}</p>
+          {cartItems.map((item) => (
+            <div key={item.name}>
+              <p>{item.name}</p>
+              <p>Rs. {item.price}</p>
             </div>
           ))}
 

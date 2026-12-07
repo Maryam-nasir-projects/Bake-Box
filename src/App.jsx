@@ -31,7 +31,7 @@ function App() {
 />
         <ReviewSection />
         <StarRating />
-        <CartSummary />
+      <CartSummary cartIds={cartIds} />
         <OrderInfo />
         <PetAdoptionPage />
       </main>
